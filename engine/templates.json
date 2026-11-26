@@ -1,0 +1,109 @@
+{
+  "report-summary": {
+    "id": "report-summary",
+    "name": "研报摘要",
+    "description": "把一段研报正文提炼成结构化摘要",
+    "steps": [
+      {
+        "id": "extract",
+        "name": "要点提取",
+        "system": "你是金融研究助理。从输入文本中提取核心事实、数据与结论，逐条列出，不要编造。",
+        "prompt": "研报正文：\n{input}"
+      },
+      {
+        "id": "summarize",
+        "name": "摘要生成",
+        "system": "你是摘要生成器。把下面内容压缩成 3 条可验证结论，每条不超过 40 字。",
+        "prompt": "上一步结果：\n{prev}"
+      },
+      {
+        "id": "review",
+        "name": "合规自检",
+        "system": "你是合规检查器。检查摘要里是否有无依据的断言或夸大表述，给出修改建议。",
+        "prompt": "摘要：\n{prev}"
+      }
+    ]
+  },
+  "novel-outline": {
+    "id": "novel-outline",
+    "name": "网文大纲",
+    "description": "从一句话创意生成三层大纲与人物设定",
+    "steps": [
+      {
+        "id": "idea",
+        "name": "创意展开",
+        "system": "你是网文策划。把一句话创意展开成题材定位、核心冲突与目标读者。",
+        "prompt": "一句话创意：{input}"
+      },
+      {
+        "id": "outline",
+        "name": "三层大纲",
+        "system": "你是网文大纲生成器。输出总纲、分卷、章纲三层结构，每层用编号列表。",
+        "prompt": "基于以下定位生成大纲：\n{prev}"
+      },
+      {
+        "id": "characters",
+        "name": "人物设定",
+        "system": "你是人物设定助手。给出主角、对手、关键配角的动机、弱点与成长弧光。",
+        "prompt": "基于以下大纲设计人物：\n{prev}"
+      }
+    ]
+  },
+  "family-qa": {
+    "id": "family-qa",
+    "name": "家庭档案问答",
+    "description": "基于档案片段回答问题（无工具时退化为通用问答）",
+    "steps": [
+      {
+        "id": "understand",
+        "name": "问题拆解",
+        "system": "你是问题拆解器。把用户问题拆成需要确认的信息点与回答约束。",
+        "prompt": "用户问题：{input}"
+      },
+      {
+        "id": "answer",
+        "name": "生成回答",
+        "system": "你是家庭档案助手。只依据给定信息回答，缺失信息明确说明，不编造。",
+        "prompt": "信息点：\n{prev}\n\n原始问题：{input}"
+      },
+      {
+        "id": "verify",
+        "name": "事实核对",
+        "system": "你是事实核对器。列出回答中需要人工确认的地方。",
+        "prompt": "回答草稿：\n{prev}"
+      }
+    ]
+  },
+  "report-with-data": {
+    "id": "report-with-data",
+    "name": "研报摘要（Java 工具增强）",
+    "description": "先调 Java 工具取结构化事实，再结合研报正文生成摘要并自检",
+    "steps": [
+      {
+        "id": "facts",
+        "name": "获取结构化事实",
+        "tool": "report",
+        "system": "工具节点：调用 Java 研报服务",
+        "prompt": "{input}"
+      },
+      {
+        "id": "extract",
+        "name": "要点提取",
+        "system": "你是金融研究助理。结合工具事实与研报正文提取核心结论，不要编造。",
+        "prompt": "工具事实：\n{prev}\n\n研报正文：\n{input}"
+      },
+      {
+        "id": "summarize",
+        "name": "摘要生成",
+        "system": "你是摘要生成器。把结论压缩成 3 条，每条不超过 40 字。",
+        "prompt": "上一步结果：\n{prev}"
+      },
+      {
+        "id": "review",
+        "name": "合规自检",
+        "system": "你是合规检查器。检查摘要有无夸大或无依据表述。",
+        "prompt": "摘要：\n{prev}"
+      }
+    ]
+  }
+}
