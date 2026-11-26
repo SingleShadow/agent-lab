@@ -82,6 +82,11 @@ python3 export-card.py /tmp/result.json public/demo-card.html
 ## 技术说明
 
 - Python 3.13，`langgraph` 可选；未安装时自动使用同构的顺序执行器，事件格式一致。
+- 当前环境 pip 安装 langgraph 受网络限制未成功；M1–M4 全部在 fallback 模式下验证通过。装好后引擎自动切换到真实 LangGraph，无需改代码：
+  ```bash
+  pip install langgraph
+  python3 smoke.py   # 应显示 langgraph=yes
+  ```
 - LLM 适配器仅用标准库 `urllib.request`，无第三方依赖。
 - 每步发出 `step_start` / `step_done` 事件，网关直接转成 SSE。
 - 存储用 Node 22 内置 `node:sqlite`，落 `data/agent-lab.db`。
