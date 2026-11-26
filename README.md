@@ -49,7 +49,7 @@ python3 -m engine.cli report-summary "..."
 # 终端 1：网关
 node gateway/server.cjs              # http://localhost:8788
 
-# 终端 2：Java 研报工具（可选，供 report-with-data 流程使用）
+# 终端 2：Java 研报工具（report-with-data 流程依赖它；其他流程不需要）
 cd tools/java && javac ReportTool.java && java ReportTool   # http://localhost:8790
 
 # 终端 3：前端
